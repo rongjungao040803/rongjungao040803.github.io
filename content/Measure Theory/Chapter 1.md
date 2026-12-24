@@ -3,9 +3,7 @@
 设一组集合序列$A_1$, $A_2$, ...满足$A_1\subset A_2\subset A_3\subset\cdots$, 那么称这个集合序列是非降的, 记作$A_n\uparrow$, 并把集合$\displaystyle\lim_{n\to\infty}A_n=\bigcup_{n=1}^\infty A_n$称作这个集合序列的极限. 同理可以定义一个非升的集合序列, 并把集合$\displaystyle\lim_{n\to\infty}A_n=\bigcap_{n=1}^\infty A_n$称作这个集合序列的极限. 我们称非升或者非降的集合序列为单调序列.
 
 > [!def] 定义1.2
-对于任意一个集合序列$A_1$, $A_2$, ..., 我们定义其上下极限分别为
-> $$\lim_{n\to\infty}\sup A_n=\bigcap_{n=1}^\infty\bigcup_{k=n}^\infty A_k,\;\lim_{n\to\infty}\inf A_n=\bigcup_{n=1}^\infty\bigcap_{k=n}^\infty A_k.$$
-> 对于一个元素$\displaystyle x\in\lim_{n\to\infty}\sup A_n$, 这等价于$x$同时属于这个序列中无穷多个集合. 而对于一个元素$\displaystyle x\in\lim_{n\to\infty}\inf A_n$, 这等价于只存在有限个序列中的集合不包含$x$. 显然有$\displaystyle \lim_{n\to\infty}\inf A_n\subset\lim_{n\to\infty}\sup A_n$. 如果$\displaystyle \lim_{n\to\infty}\inf A_n=\lim_{n\to\infty}\sup A_n$, 那么我们定义这个集合序列的极限为$$\lim_{n\to\infty}A_n=\lim_{n\to\infty}\inf A_n=\lim_{n\to\infty}\sup A_n.$$
+对于任意一个集合序列$A_1$, $A_2$, ..., 我们定义其上下极限分别为$$\lim_{n\to\infty}\sup A_n=\bigcap_{n=1}^\infty\bigcup_{k=n}^\infty A_k,\;\lim_{n\to\infty}\inf A_n=\bigcup_{n=1}^\infty\bigcap_{k=n}^\infty A_k.$$对于一个元素$\displaystyle x\in\lim_{n\to\infty}\sup A_n$, 这等价于$x$同时属于这个序列中无穷多个集合. 而对于一个元素$\displaystyle x\in\lim_{n\to\infty}\inf A_n$, 这等价于只存在有限个序列中的集合不包含$x$. 显然有$\displaystyle \lim_{n\to\infty}\inf A_n\subset\lim_{n\to\infty}\sup A_n$. 如果$\displaystyle \lim_{n\to\infty}\inf A_n=\lim_{n\to\infty}\sup A_n$, 那么我们定义这个集合序列的极限为$$\lim_{n\to\infty}A_n=\lim_{n\to\infty}\inf A_n=\lim_{n\to\infty}\sup A_n.$$
 ### 2. 集合系
 > [!def] 定义2.1
 > 空间$X$的一些子集组成的集合被称为$X$上的集合系. 设$\mathscr{P}$是$X$上的集合系, 如果任意$A,B\in\mathscr{P}$都满足$A\cap B\in\mathscr{P}$, 那么称$\mathscr{P}$是$\pi$系. 进一步, 如果$\pi$系$\mathscr{P}$满足对于任意$A,B\in\mathscr{P}$, $A\supset B$, 都存在$\mathscr{P}$中的有限个两两不相交的元素$C_1,\cdots,C_n$, 使得$\displaystyle A-B=\bigcup_{k=1}^nC_k$, 那么称$\mathscr{P}$是半环. 实际上, 我们还可以把$A\supset B$这个条件删掉, 也就是说, 对于任何一个半环$\mathscr{P}$和任意$A,B\in\mathscr{P}$, 我们可以推出存在$\mathscr{P}$中的有限个两两不相交的元素$C_1,\cdots,C_n$, 使得$\displaystyle A-B=\bigcup_{k=1}^nC_k$. 更进一步, 对于一个半环, 如果$X$能够写成半环内有限个元素的不交并, 那么我们称这个半环为半代数.
