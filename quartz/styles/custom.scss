@@ -1,3 +1,351 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+/* ---------- 1. 全局布局 ---------- */
+
+:root {
+  --academic-serif: Georgia, "SimSun", "宋体",
+    "Songti SC", "Noto Serif CJK SC", serif;
+  --art-font: "Cormorant Garamond", Georgia, serif;
+}
+
+.page {
+  max-width: 1500px;
+}
+
+.page > #quartz-body > .sidebar.right {
+  display: none;
+}
+
+.page > #quartz-body > main.center {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 801px) {
+  .page[data-frame="default"] > #quartz-body {
+    padding: 0;
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-footer";
+    gap: 0;
+  }
+
+  .page[data-frame="default"] > #quartz-body > main.center {
+    grid-area: grid-center;
+    padding: 3.5rem clamp(2rem, 5vw, 6rem);
+    max-width: 1120px;
+    justify-self: center;
+    margin: 0;
+  }
+
+  .page > #quartz-body > .sidebar.left {
+    padding: 3rem 1.6rem;
+    background: color-mix(in srgb,
+      var(--lightgray) 25%, var(--light));
+    border-right: 1px solid var(--lightgray);
+    gap: 1.4rem;
+  }
+
+  .page > #quartz-body .page-header {
+    margin-top: 0;
+  }
+
+  .page[data-frame="default"] > #quartz-body > footer {
+    grid-area: grid-footer;
+    box-sizing: border-box;
+    padding: 0 3rem 2rem;
+  }
+}
+
+/* ---------- 2. 左侧导航 ---------- */
+
+.page-title,
+.page-title a {
+  font-family: var(--art-font);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--dark);
+}
+
+.explorer,
+.toc {
+  border-top: 1px solid var(--lightgray);
+  padding-top: 1.2rem;
+}
+
+.folder-container {
+  font-family: var(--academic-serif);
+  font-size: 1rem;
+  padding-block: 0.3rem;
+}
+
+.explorer-content li > a {
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.sidebar .toc a {
+  font-family: var(--academic-serif);
+  font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.sidebar .toc a.in-view {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.sidebar .toc .katex {
+  font-size: 1em;
+}
+
+/* ---------- 3. 牛顿名言首页 ---------- */
+
+body[data-slug="index"] .page-header,
+body[data-slug="index"] main.center > hr,
+body[data-slug="index"] main.center > .page-footer,
+body[data-slug="index"] #quartz-body > footer {
+  display: none;
+}
+
+body[data-slug="index"] #quartz-body > main.center {
+  padding-top: 0;
+  padding-bottom: 0;
+  max-width: none;
+}
+
+.home-quote {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 95vh;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+/* 低饱和度数学几何装饰 */
+
+.home-quote::before,
+.home-quote::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 20px,
+    color-mix(in srgb, var(--tertiary) 15%,
+      transparent) 21px 22px,
+    transparent 23px 30px
+  );
+}
+
+.home-quote::before {
+  width: 420px;
+  height: 420px;
+  bottom: -160px;
+  right: -155px;
+  transform: scaleY(0.62) rotate(-35deg);
+}
+
+.home-quote::after {
+  width: 260px;
+  height: 260px;
+  top: -140px;
+  right: -100px;
+}
+
+.home-quote .quote-text {
+  max-width: 23ch;
+  margin: 0;
+  color: var(--dark);
+  font-family: var(--art-font);
+  font-size: clamp(2.7rem, 4.8vw, 5rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+
+.home-quote .quote-text::before {
+  content: "“";
+  display: block;
+  font-size: 1.5em;
+  line-height: 0.75;
+  color: var(--tertiary);
+  opacity: 0.55;
+  margin-bottom: 0.2em;
+}
+
+.home-quote .quote-author {
+  margin-top: 2.6rem;
+  font-family: var(--academic-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.home-quote .quote-author::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--gray);
+  margin: 0 auto 1.4rem;
+}
+
+/* ---------- 4. 学科章节目录 ---------- */
+
+.article-title {
+  font-family: var(--art-font);
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.page-listing .section-ul {
+  padding: 0;
+  margin: 1.5rem 0;
+  list-style: none;
+}
+
+.page-listing .section-li {
+  padding: 0;
+  margin: 0.8rem 0;
+}
+
+.page-listing .section-li > .section {
+  display: block;
+}
+
+.page-listing .section .meta,
+.page-listing .section .tags {
+  display: none;
+}
+
+.page-listing .section .desc h2 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 5px;
+  background: color-mix(in srgb,
+    var(--lightgray) 20%, var(--light));
+
+  font-family: var(--academic-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--secondary);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.page-listing .section .desc h2 a::after {
+  content: "→";
+  color: var(--tertiary);
+}
+
+.page-listing .section .desc h2 a:hover {
+  background: var(--highlight);
+  border-color: var(--secondary);
+}
+
+/* ---------- 5. 数学笔记正文 ---------- */
+
+main.center article {
+  font-family: var(--academic-serif);
+  font-size: 1.08rem;
+}
+
+main.center article p,
+main.center article li {
+  line-height: 1.85;
+}
+
+main.center article h1,
+main.center article h2,
+main.center article h3,
+main.center article h4 {
+  font-family: var(--academic-serif);
+  line-height: 1.4;
+}
+
+main.center article h3 {
+  font-size: 1.4rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+main.center article .callout {
+  margin: 1.4rem 0;
+  padding: 0 1.2rem;
+  border-radius: 4px;
+  border-left: 3px solid var(--color);
+}
+
+.callout[data-callout="def"],
+.callout[data-callout="definition"] {
+  --color: var(--secondary);
+  --border: var(--lightgray);
+  --bg: color-mix(in srgb, var(--secondary) 7%,
+    var(--light));
+}
+
+.callout[data-callout="thm"],
+.callout[data-callout="theorem"],
+.callout[data-callout="lemma"],
+.callout[data-callout="cor"] {
+  --color: var(--tertiary);
+  --border: var(--lightgray);
+  --bg: color-mix(in srgb, var(--tertiary) 7%,
+    var(--light));
+}
+
+.callout-title-inner {
+  font-family: var(--academic-serif);
+  font-weight: 700;
+}
+
+article .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
+
+/* ---------- 6. 手机端适配 ---------- */
+
+@media (max-width: 800px) {
+  .home-quote {
+    min-height: 72vh;
+  }
+
+  .home-quote .quote-text {
+    font-size: clamp(2.3rem, 8vw, 3.5rem);
+  }
+
+  .page > #quartz-body .sidebar.left {
+    flex-wrap: wrap;
+  }
+
+  .sidebar.left .toc {
+    flex: 0 0 100%;
+    max-width: 100%;
+    max-height: 12rem;
+    overflow-y: auto;
+  }
+}
