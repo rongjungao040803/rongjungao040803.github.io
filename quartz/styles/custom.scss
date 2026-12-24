@@ -1,7 +1,5 @@
 @use "./variables.scss" as *;
 
-/* ---------- 1. 全局布局 ---------- */
-
 :root {
   --academic-serif: Georgia, "SimSun", "宋体",
     "Songti SC", "Noto Serif CJK SC", serif;
@@ -59,9 +57,6 @@
     padding: 0 3rem 2rem;
   }
 }
-
-/* ---------- 2. 左侧导航 ---------- */
-
 .page-title,
 .page-title a {
   font-family: var(--art-font);
@@ -104,8 +99,6 @@
   font-size: 1em;
 }
 
-/* ---------- 3. 牛顿名言首页 ---------- */
-
 body[data-slug="index"] .page-header,
 body[data-slug="index"] main.center > hr,
 body[data-slug="index"] main.center > .page-footer,
@@ -132,9 +125,6 @@ body[data-slug="index"] #quartz-body > main.center {
   padding: 3rem 1rem;
   text-align: center;
 }
-
-/* 低饱和度数学几何装饰 */
-
 .home-quote::before,
 .home-quote::after {
   content: "";
@@ -207,8 +197,6 @@ body[data-slug="index"] #quartz-body > main.center {
   margin: 0 auto 1.4rem;
 }
 
-/* ---------- 4. 学科章节目录 ---------- */
-
 .article-title {
   font-family: var(--art-font);
   font-size: clamp(2.6rem, 4vw, 3.6rem);
@@ -264,8 +252,6 @@ body[data-slug="index"] #quartz-body > main.center {
   background: var(--highlight);
   border-color: var(--secondary);
 }
-
-/* ---------- 5. 数学笔记正文 ---------- */
 
 main.center article {
   font-family: var(--academic-serif);
@@ -327,8 +313,6 @@ article .katex-display {
   padding-block: 0.25rem;
 }
 
-/* ---------- 6. 手机端适配 ---------- */
-
 @media (max-width: 800px) {
   .home-quote {
     min-height: 72vh;
@@ -347,5 +331,130 @@ article .katex-display {
     max-width: 100%;
     max-height: 12rem;
     overflow-y: auto;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: none !important;
+  width: 100%;
+  margin: 0;
+}
+
+@media (min-width: 801px) {
+  .page[data-frame="default"] > #quartz-body {
+    grid-template-columns: 280px minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .page > #quartz-body > .sidebar.left {
+    box-sizing: border-box;
+    min-height: 100vh;
+  }
+}
+
+.page > #quartz-body > .sidebar.left {
+  background: #192b40;
+  border-right: 1px solid #263a50;
+
+  --dark: #f5f2eb;
+  --darkgray: #d6dfe8;
+  --gray: #aab8c8;
+  --lightgray: #405269;
+  --light: #192b40;
+  --secondary: #e4d0ac;
+  --tertiary: #c3aa80;
+  --highlight: rgba(255, 255, 255, 0.08);
+
+  color: #d6dfe8;
+}
+
+.sidebar.left .page-title,
+.sidebar.left .page-title a {
+  color: #f5f2eb;
+}
+
+.sidebar.left .explorer a {
+  color: #d6dfe8;
+}
+
+.sidebar.left .folder-container a {
+  color: #e4d0ac;
+}
+
+.sidebar.left .explorer a:hover,
+.sidebar.left .toc a:hover {
+  color: #ffffff;
+}
+
+.sidebar.left .search-button {
+  background: #263a50;
+  border: 1px solid #526174;
+  color: #d6dfe8;
+}
+
+.home-quote .quote-text::before {
+  content: none !important;
+  display: none !important;
+}
+
+body[data-slug="index"] #quartz-body > main.center {
+  padding: 0;
+  max-width: none;
+  width: 100%;
+}
+
+.home-quote {
+  min-height: 100vh;
+  padding: 4rem 2rem;
+}
+
+.home-quote .quote-text {
+  font-size: clamp(2.7rem, 4.8vw, 5rem);
+}
+
+.home-quote .quote-author {
+  color: #9a835f;
+}
+
+.home-quote .quote-author::before {
+  background: #b49a70;
+}
+
+.home-quote::before,
+.home-quote::after {
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 20px,
+    rgba(180, 154, 112, 0.22) 21px 22px,
+    transparent 23px 30px
+  );
+}
+
+.home-quote::before {
+  width: 520px;
+  height: 520px;
+  bottom: -190px;
+  right: -160px;
+}
+
+.home-quote::after {
+  width: 340px;
+  height: 340px;
+  top: -160px;
+  right: -110px;
+}
+
+@media (max-width: 800px) {
+  .home-quote {
+    min-height: 75vh;
+    padding: 2rem 1.5rem;
+  }
+
+  .home-quote .quote-text {
+    font-size: clamp(2.3rem, 8vw, 3.5rem);
   }
 }
