@@ -1,0 +1,8 @@
+extends: default
+
+configuration:
+  pageTitle: "Mathematical Notes"
+  pageTitleSuffix: ""
+  locale: zh-CN
+  baseUrl: rongjungao040803.github.io
+  analytics: null
