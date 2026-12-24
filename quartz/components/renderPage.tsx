@@ -1,4 +1,6 @@
 import { render } from "preact-render-to-string"
+import { fromHtml } from "hast-util-from-html"
+import { toHtml } from "hast-util-to-html"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
 import { siteBasePath } from "../util/basePath"
@@ -454,6 +456,51 @@ export function transformPageContent(
   return root
 }
 
+// Reuse the already rendered heading math in TOC links, preserving their anchors.
+function renderMathInToc(html: string): string {
+  if (!html.includes("katex") || !html.includes("data-for=")) return html
+  const tree = fromHtml(html)
+  const headings = new Map<string, Element>()
+  const links: Element[] = []
+  const classes = (el: Element) => ([] as unknown[]).concat(el.properties.className ?? [])
+  function walk(node: Root | Element, inToc = false) {
+    for (const child of node.children) {
+      if (child.type !== "element") continue
+      const toc = inToc || classes(child).includes("toc")
+      if (/^h[1-6]$/.test(child.tagName) && typeof child.properties.id === "string") {
+        headings.set(child.properties.id, child)
+      }
+      if (toc && child.tagName === "a" && typeof child.properties.dataFor === "string") {
+        links.push(child)
+      }
+      walk(child, toc)
+    }
+  }
+  function hasMath(el: Element): boolean {
+    return classes(el).includes("katex") ||
+      el.children.some((c) => c.type === "element" && hasMath(c))
+  }
+  function label(el: Element): ElementContent[] {
+    return el.children.flatMap((child): ElementContent[] => {
+      if (child.type === "text") return [child]
+      if (child.type !== "element") return []
+      if (classes(child).some((c) => c === "heading-anchor" || c === "heading-alias") ||
+          child.tagName === "svg") return []
+      if (classes(child).includes("katex")) return [structuredClone(child)]
+      return label(child)
+    })
+  }
+  walk(tree)
+  let changed = false
+  for (const link of links) {
+    const heading = headings.get(String(link.properties.dataFor))
+    if (!heading || !hasMath(heading)) continue
+    link.children = label(heading)
+    changed = true
+  }
+  return changed ? toHtml(tree) : html
+}
+
 export function renderPage(
   cfg: GlobalConfiguration,
   slug: FullSlug,
@@ -524,5 +571,5 @@ export function renderPage(
       ? withOfflineLinks(true, slug, pageSlugs(ctx), () => render(doc))
       : render(doc),
   )
-  return "<!DOCTYPE html>\n" + html
+  return "<!DOCTYPE html>\n" + renderMathInToc(html)
 }
