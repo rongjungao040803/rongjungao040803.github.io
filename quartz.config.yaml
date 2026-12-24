@@ -14,13 +14,13 @@ configuration:
         includeItalic: true
     colors:
       lightMode:
-        light: "#fcfbf8"
-        lightgray: "#e1e4de"
-        gray: "#78847f"
-        darkgray: "#303936"
-        dark: "#233d36"
-        secondary: "#426b81"
-        tertiary: "#527b61"
+        light: "#faf9f6"
+        lightgray: "#e3e0da"
+        gray: "#858b94"
+        darkgray: "#303744"
+        dark: "#192b40"
+        secondary: "#355b85"
+        tertiary: "#b49a70"
       darkMode:
         light: "#171d1c"
         lightgray: "#303a36"
