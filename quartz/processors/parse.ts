@@ -27,6 +27,41 @@ import {
 export type QuartzMdProcessor = Processor<MDRoot, MDRoot, MDRoot>
 export type QuartzHtmlProcessor = Processor<undefined, MDRoot, HTMLRoot>
 
+function normalizeMath() {
+  return (tree: MDRoot, file: any) => {
+    const source = String(file.value)
+
+    function walk(node: any) {
+      if (!Array.isArray(node.children)) return
+
+      for (const child of node.children) {
+        if (child.type === "inlineMath") {
+          const start = child.position?.start.offset
+          const end = child.position?.end.offset
+
+          if (start !== undefined && end !== undefined) {
+            const raw = source.slice(start, end)
+
+            if (raw.startsWith("$$") && raw.endsWith("$$")) {
+              child.data = {
+                ...child.data,
+                hName: "code",
+                hProperties: {
+                  className: ["language-math", "math-display"],
+                },
+              }
+            }
+          }
+        }
+
+        walk(child)
+      }
+    }
+
+    walk(tree)
+  }
+}
+
 export function createMdProcessor(ctx: BuildCtx): QuartzMdProcessor {
   const transformers = ctx.cfg.plugins.transformers
 
@@ -36,10 +71,11 @@ export function createMdProcessor(ctx: BuildCtx): QuartzMdProcessor {
       .use(remarkParse)
       // MD AST -> MD AST transforms
       .use(
-        transformers.flatMap((plugin) =>
-          attributePluggables(plugin.markdownPlugins?.(ctx) ?? [], originOf(plugin), "markdown"),
-        ),
-      ) as unknown as QuartzMdProcessor
+  transformers.flatMap((plugin) =>
+    attributePluggables(plugin.markdownPlugins?.(ctx) ?? [], originOf(plugin), "markdown"),
+  ),
+)
+.use(normalizeMath) as unknown as QuartzMdProcessor
     //  ^ sadly the typing of `use` is not smart enough to infer the correct type from our plugin list
   )
 }
