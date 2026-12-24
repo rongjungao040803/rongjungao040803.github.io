@@ -235,6 +235,11 @@ body[data-slug="index"] #quartz-body > main.center {
   border-color: var(--secondary);
 }
 
+.breadcrumb-container,
+.breadcrumb-container a {
+  font-family: "Times New Roman", serif;
+}
+
 // 5. Notes and mathematical typesetting
 main.center article {
   font-family: var(--academic-serif);
