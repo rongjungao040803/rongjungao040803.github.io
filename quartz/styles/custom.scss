@@ -250,11 +250,11 @@ body[data-slug="index"] #quartz-body > main.center {
 // 5. Notes and mathematical typesetting
 main.center article {
   font-family: var(--academic-serif);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   line-height: 1.85;
 }
 
-main.center article h1,
+h1,
 main.center article h2,
 main.center article h3,
 main.center article h4,
@@ -268,19 +268,19 @@ main.center article h6 {
   margin-bottom: 1rem;
 }
 
-main.center article h1 { font-size: 2.25rem; }
-main.center article h2 { font-size: 2rem; }
-main.center article h3 { font-size: 1.75rem; }
-main.center article h4 { font-size: 1.5rem; }
-main.center article h5 { font-size: 1.3rem; }
-main.center article h6 { font-size: 1.2rem; }
+main.center article h1 { font-size: 2.75rem; }
+main.center article h2 { font-size: 2.5rem; }
+main.center article h3 { font-size: 2.25rem; }
+main.center article h4 { font-size: 2rem; }
+main.center article h5 { font-size: 1.75rem; }
+main.center article h6 { font-size: 1.5rem; }
 
 main.center article .callout {
-  margin: 1.8rem 0;
-  padding: 0.8rem 1.6rem;
+  margin: 2rem 0;
+  padding: 1.5rem 2rem;
   border-radius: 5px;
   border-left: 3px solid var(--color);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   line-height: 1.85;
 }
 
@@ -323,7 +323,7 @@ main.center article .callout {
 article .callout-title,
 article .callout-title-inner {
   font-family: var(--academic-serif);
-  font-size: 1.375rem;
+  font-size: 1.75rem;
   font-weight: 700;
   font-variant-numeric: lining-nums;
   line-height: 1.5;
