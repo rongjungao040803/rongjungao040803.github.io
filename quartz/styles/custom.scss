@@ -335,6 +335,24 @@ article .katex-display > .katex {
   display: inline-block;
 }
 
+article span.math.math-inline {
+  display: inline !important;
+  margin: 0;
+  padding: 0;
+  vertical-align: baseline;
+}
+
+article .math.math-block {
+  display: block;
+  width: 100%;
+  margin: 1em 0;
+  text-align: center;
+}
+
+article .math-inline .katex {
+  display: inline !important;
+}
+
 // 6. Responsive layout
 @media (min-width: 801px) {
   .page[data-frame="default"] > #quartz-body {
