@@ -279,19 +279,16 @@ main.center article .callout {
   --bg: rgba(0, 200, 100, 0.1);
   --border: rgb(0, 150, 80);
 }
-.callout[data-callout="definition"] {
-  --color: var(--secondary);
-  --border: var(--lightgray);
-  --bg: color-mix(in srgb, var(--secondary) 7%, var(--light));
-}
 
-.callout[data-callout="thm"],
-.callout[data-callout="theorem"],
-.callout[data-callout="lemma"],
-.callout[data-callout="cor"] {
-  --color: var(--tertiary);
-  --border: var(--lightgray);
-  --bg: color-mix(in srgb, var(--tertiary) 7%, var(--light));
+.callout[data-callout="thm"]{
+  --color: #315c88;
+  --bg: #edf3fa;
+  --border: #cbdced;
+},
+.callout[data-callout="remark"] {
+  --color: rgb(255, 140, 0);
+  --border: rgba(255, 165, 0, 0.1);
+  --bg: rgb(255, 140, 0);
 }
 
 .callout-title-inner {
