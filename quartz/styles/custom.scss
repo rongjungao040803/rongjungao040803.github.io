@@ -275,9 +275,9 @@ main.center article .callout {
 }
 
 .callout[data-callout="def"]{
-  --color: #326449;
-  --bg: #edf4ee;
-  --border: #cbded0;
+  --color: rgba(0, 200, 100, 0.1);
+  --bg: rgb(0, 150, 80);
+  --border: rgb(0, 150, 80);
 }
 .callout[data-callout="definition"] {
   --color: var(--secondary);
