@@ -22,6 +22,9 @@ body { margin: 0; }
   width: 100%;
 }
 
+#quartz-body > footer {
+  display: none;
+}
 // 2. Sidebar
 .page > #quartz-body > .sidebar.left {
   background: #292c32;
