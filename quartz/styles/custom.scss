@@ -458,3 +458,62 @@ body[data-slug="index"] #quartz-body > main.center {
     font-size: clamp(2.3rem, 8vw, 3.5rem);
   }
 }
+/* Final colour refinement */
+
+.page > #quartz-body > .sidebar.left {
+  background: #292c32;
+  border-right: 1px solid #50555e;
+  --dark: #ffffff;
+  --darkgray: #d6d9df;
+  --gray: #d6d9df;
+  --lightgray: #50555e;
+  --light: #292c32;
+  --secondary: #d6d9df;
+  --tertiary: #818895;
+  color: #d6d9df;
+}
+
+.sidebar.left .page-title,
+.sidebar.left .page-title a,
+.sidebar.left .explorer a,
+.sidebar.left .folder-container a {
+  color: #d6d9df;
+}
+
+.sidebar.left .explorer a:hover,
+.sidebar.left .toc a:hover {
+  color: #ffffff;
+}
+
+.sidebar.left .search-button {
+  background: #393d45;
+  border-color: #50555e;
+  color: #d6d9df;
+}
+
+.home-quote .quote-text {
+  color: var(--dark);
+}
+
+.home-quote .quote-author {
+  color: var(--gray);
+}
+
+.home-quote .quote-author::before {
+  background: #818895;
+}
+
+.home-quote::before,
+.home-quote::after {
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 20px,
+    #81889533 21px 22px,
+    transparent 23px 30px
+  );
+}
+
+.home-quote .quote-text::before {
+  display: none !important;
+  content: none !important;
+}
