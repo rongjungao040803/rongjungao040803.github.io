@@ -274,7 +274,11 @@ main.center article .callout {
   border-left: 3px solid var(--color);
 }
 
-.callout[data-callout="def"],
+.callout[data-callout="def"]{
+  --color: #326449;
+  --bg: #edf4ee;
+  --border: #cbded0;
+}
 .callout[data-callout="definition"] {
   --color: var(--secondary);
   --border: var(--lightgray);
