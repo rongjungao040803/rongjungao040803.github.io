@@ -6,3 +6,65 @@ configuration:
   locale: zh-CN
   baseUrl: rongjungao040803.github.io
   analytics: null
+  theme:
+    typography:
+      header:
+        name: Cormorant Garamond
+        weights: [400, 500, 600, 700]
+        includeItalic: true
+    colors:
+      lightMode:
+        light: "#fcfbf8"
+        lightgray: "#e1e4de"
+        gray: "#78847f"
+        darkgray: "#303936"
+        dark: "#233d36"
+        secondary: "#426b81"
+        tertiary: "#527b61"
+      darkMode:
+        light: "#171d1c"
+        lightgray: "#303a36"
+        gray: "#a0ada5"
+        darkgray: "#d6ded9"
+        dark: "#edf1ed"
+        secondary: "#98bcd2"
+        tertiary: "#a2c8ac"
+
+plugins:
+  - source: "@quartz-community/graph"
+    enabled: false
+
+  - source: "@quartz-community/backlinks"
+    enabled: false
+
+  - source: "@quartz-community/content-meta"
+    enabled: false
+
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+
+  - source: "@quartz-community/article-title"
+    layout:
+      condition: not-index
+
+  - source: "@quartz-community/table-of-contents"
+    options:
+      maxDepth: 4
+      collapseByDefault: false
+    layout:
+      position: left
+      priority: 60
+
+  - source: "@quartz-community/explorer"
+    options:
+      title: Mathematics
+      folderClickBehavior: link
+      folderDefaultState: collapsed
+
+  - source: "@quartz-community/folder-page"
+    options:
+      showFolderCount: false
+
+layout:
+  sidebars:
+    left: scroll
