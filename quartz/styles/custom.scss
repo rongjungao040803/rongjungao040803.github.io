@@ -274,22 +274,40 @@ main.center article .callout {
   border-left: 3px solid var(--color);
 }
 
-.callout[data-callout="def"]{
+.callout[data-callout="def"] {
   --color: rgb(0, 150, 80);
   --bg: rgba(0, 200, 100, 0.1);
-  --border: rgb(0, 150, 80);
+  --border: rgba(0, 150, 80, 0.2);
 }
 
-.callout[data-callout="thm"]{
-  --color: #315c88;
-  --bg: #edf3fa;
-  --border: #cbdced;
+.callout[data-callout="thm"] {
+  --color: rgb(8, 109, 221);
+  --bg: rgba(8, 109, 221, 0.1);
+  --border: rgba(8, 109, 221, 0.2);
 }
 
 .callout[data-callout="remark"] {
   --color: rgb(255, 140, 0);
-  --border: rgba(255, 165, 0, 0.1);
-  --bg: rgb(255, 140, 0);
+  --bg: rgba(255, 165, 0, 0.1);
+  --border: rgba(255, 140, 0, 0.2);
+}
+
+.callout[data-callout="counterexample"] {
+  --color: rgb(255, 0, 0);
+  --bg: rgba(255, 192, 203, 0.2);
+  --border: rgba(255, 0, 0, 0.2);
+}
+
+.callout[data-callout="conjecture"] {
+  --color: rgb(0, 150, 199);
+  --bg: rgba(0, 180, 216, 0.1);
+  --border: rgba(0, 150, 199, 0.2);
+}
+
+.callout[data-callout="eg"] {
+  --color: rgb(138, 43, 226);
+  --bg: rgba(138, 43, 226, 0.1);
+  --border: rgba(138, 43, 226, 0.2);
 }
 
 .callout-title-inner {
