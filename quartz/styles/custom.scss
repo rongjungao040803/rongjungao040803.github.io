@@ -315,10 +315,24 @@ main.center article .callout {
   font-weight: 700;
 }
 
+article .katex:not(.katex-display .katex) {
+  display: inline !important;
+  font-size: 1.05em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
 article .katex-display {
+  display: block;
+  margin: 1em 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 0.25rem;
+  text-align: center;
+}
+
+article .katex-display > .katex {
+  display: inline-block;
 }
 
 // 6. Responsive layout
