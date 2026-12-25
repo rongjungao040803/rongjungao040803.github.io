@@ -53,7 +53,7 @@
 > 对于$X$上的集合系$\mathscr{E}$生成的环/单调系/$\lambda$系/$\sigma$域都存在.
 
 > [!thm] {#mt-thm-ring-generated-by-semiring}
-> 对于$X$上的集合系$\mathscr{E}$, 如果$\mathscr{E}$是半环, 那么$$r(\mathscr{E})=\bigcup_{n=1}^\infty\bigg\{\bigcup_{k=1}^nA_k\bigg|A_1,\cdots,A_n\in\mathscr{E},\text{并且任意两个集合不相交}\bigg\}.$$根据之后的@ref(mt-thm-sigma-ring-with-universe), 如果$\mathscr{E}$还是一个半代数, 那么$r(\mathscr{E})$还是一个域, 再根据@ref(mt-thm-set-system-hierarchy), 可知这是$\mathscr{E}$生成的最小的域.
+> 对于$X$上的集合系$\mathscr{E}$, 如果$\mathscr{E}$是半环, 那么$$r(\mathscr{E})=\bigcup_{n=1}^\infty\bigg\{\bigcup_{k=1}^nA_k\bigg|A_1,\cdots,A_n\in\mathscr{E},\text{并且任意两个集合不相交}\bigg\}.$$根据之后的@ref(mt-thm-ring-with-universe), 如果$\mathscr{E}$还是一个半代数, 那么$r(\mathscr{E})$还是一个域, 再根据@ref(mt-thm-set-system-hierarchy), 可知这是$\mathscr{E}$生成的最小的域.
 
 > [!thm] {#mt-thm-monotone-class-pi-lambda}
 > 对于一个域$\mathscr{P}$, 其生成的最小的单调系等于其生成的最小$\sigma$域. 对于一个$\pi$系, 其生成的最小$\sigma$域等于其生成的最小$\lambda$系.
@@ -123,8 +123,8 @@ $\mathscr{B}_{\overline{\mathbb{R}}}=\mathscr{B}_\mathbb{R}\cup\{x\cup\{+\infty\
 >实际上, 把第二问和第三问中的$a\in\mathbb{R}$改成$a\in\mathbb{Q}$也是可行的.
 
 证明: 
-$2\implies 1$. 考虑集合$S=\{A|A\in\mathscr{B}_{\overline{\mathbb{R}}},f^{-1}(A)\in \mathscr{F}\}$. 根据定义, $S\subset\mathscr{B}_{\overline{\mathbb{R}}}$. 我们首先证明$S$是一个$\sigma$域. 任取$A,B\in S$, 显然$A\cap B\in\mathscr{B}_{\overline{\mathbb{R}}}$并且由于$\mathscr{F}$是$\sigma$域, 因此$f^{-1}(A\cap B)=f^{-1}(A)\cap f^{-1}(B)\in\mathscr{F}$. 这说明$A\cap B\in S$. 并且我们有$\overline{\mathbb{R}}\in\mathscr{B}_{\overline{\mathbb{R}}}$, 以及$f^{-1}(\overline{\mathbb{R}})=X\in\mathscr{F}$, 于是$\overline{\mathbb{R}}\in S$. 任取$A\in S$, 由于$A\in\mathscr{B}_{\overline{\mathbb{R}}}$, $f^{-1}(A)\in \mathscr{F}$, 于是$\overline{\mathbb{R}}-A\in\mathscr{B}_{\overline{\mathbb{R}}}$并且$f^{-1}(\overline{\mathbb{R}}-A)=X-f^{-1}(\overline{\mathbb{R}})\in\mathscr{F}$, 因此$\overline{\mathbb{R}}-A\in S$. 同理$S$也对可列并封闭. 因此$S$是一个$\sigma$域. 其次, 由于对于任意$a\in\mathbb{R}$, 都有$f^{-1}([-\infty,a))\in\mathscr{F}$, 因此$\{[-\infty,a)|a\in\mathbb{R}\}\subset S$. 因此$S$是包含$\{[-\infty,a)|a\in\mathbb{R}\}$的$\sigma$域. 结合@ref(mt-thm-extended-real-borel), $\mathscr{B}_{\overline{\mathbb{R}}}$是包含$\{[-\infty,a)|a\in\mathbb{R}\}$的最小的$\sigma$域. 因此$S\supset\mathscr{B}_{\overline{\mathbb{R}}}$, 于是$S=\mathscr{B}_{\overline{\mathbb{R}}}$. 这说明$f^{-1}(\mathscr{B}_{\overline{\mathbb{R}}})\subset \mathscr{F}$. 于是$f$是可测空间$(X,\mathscr{F})$上的可测函数.
-$3\implies 2$和$1\implies 3$显然, 结合@ref(mt-thm-extended-real-borel).
+$2\implies 1$. 考虑集合$S=\{A|A\in\mathscr{B}_{\overline{\mathbb{R}}},f^{-1}(A)\in \mathscr{F}\}$. 根据定义, $S\subset\mathscr{B}_{\overline{\mathbb{R}}}$. 我们首先证明$S$是一个$\sigma$域. 任取$A,B\in S$, 显然$A\cap B\in\mathscr{B}_{\overline{\mathbb{R}}}$并且由于$\mathscr{F}$是$\sigma$域, 因此$f^{-1}(A\cap B)=f^{-1}(A)\cap f^{-1}(B)\in\mathscr{F}$. 这说明$A\cap B\in S$. 并且我们有$\overline{\mathbb{R}}\in\mathscr{B}_{\overline{\mathbb{R}}}$, 以及$f^{-1}(\overline{\mathbb{R}})=X\in\mathscr{F}$, 于是$\overline{\mathbb{R}}\in S$. 任取$A\in S$, 由于$A\in\mathscr{B}_{\overline{\mathbb{R}}}$, $f^{-1}(A)\in \mathscr{F}$, 于是$\overline{\mathbb{R}}-A\in\mathscr{B}_{\overline{\mathbb{R}}}$并且$f^{-1}(\overline{\mathbb{R}}-A)=X-f^{-1}(\overline{\mathbb{R}})\in\mathscr{F}$, 因此$\overline{\mathbb{R}}-A\in S$. 同理$S$也对可列并封闭. 因此$S$是一个$\sigma$域. 其次, 由于对于任意$a\in\mathbb{R}$, 都有$f^{-1}([-\infty,a))\in\mathscr{F}$, 因此$\{[-\infty,a)|a\in\mathbb{R}\}\subset S$. 因此$S$是包含$\{[-\infty,a)|a\in\mathbb{R}\}$的$\sigma$域. 结合@ref(mt-thm-extended-real-borel-generators), $\mathscr{B}_{\overline{\mathbb{R}}}$是包含$\{[-\infty,a)|a\in\mathbb{R}\}$的最小的$\sigma$域. 因此$S\supset\mathscr{B}_{\overline{\mathbb{R}}}$, 于是$S=\mathscr{B}_{\overline{\mathbb{R}}}$. 这说明$f^{-1}(\mathscr{B}_{\overline{\mathbb{R}}})\subset \mathscr{F}$. 于是$f$是可测空间$(X,\mathscr{F})$上的可测函数.
+$3\implies 2$和$1\implies 3$显然, 结合@ref(mt-thm-extended-real-borel-generators).
 > [!remark] {#mt-remark-measurability-criterion-proof}
 > 直接@ref(mt-cor-measurability-by-generators)也可以证明.
 
@@ -205,7 +205,7 @@ $3\implies 2$和$1\implies 3$显然, 结合@ref(mt-thm-extended-real-borel).
 >
 对每个$A\in\mathscr{P}$, 均有$I_A\in\mathscr{L}$, 那么一切$(X,\sigma(P))$上的非负可测函数均属于$\mathscr{L}$.
 
-证明: 构造集合$S=\{A|A\in\sigma(P),I_A\in\mathscr{L}\}$. 那么由于$I_X=1\in\mathscr{L}$, 因此$X\in S$. 由于性质3, 因此$S$对可列并封闭. 再任取$A,B\in S$, 如果$A\supset B$, 那么$I_{A-B}=I_{A\cup B}-I_B\in\mathscr{L}$, 于是$A-B\in S$. 这说明$S$是一个$\lambda$类, 再考虑到$S\supset\mathscr{P}$, 而$\mathscr{P}$是一个$\pi$系, 那么根据@ref(mt-thm-ring-with-universe), $S\supset\sigma(\mathscr{P})$, 于是任取$A\in\sigma(P)$, 都有$I_A\in\mathscr{L}$. 再考虑到一切$(X,\sigma(P))$上的非负可测函数都可以用$(X,\sigma(P))$上的单调非减的非负简单函数序列逼近, 因此一切$(X,\sigma(P))$上的非负可测函数均属于$\mathscr{L}$.
+证明: 构造集合$S=\{A|A\in\sigma(P),I_A\in\mathscr{L}\}$. 那么由于$I_X=1\in\mathscr{L}$, 因此$X\in S$. 由于性质3, 因此$S$对可列并封闭. 再任取$A,B\in S$, 如果$A\supset B$, 那么$I_{A-B}=I_{A\cup B}-I_B\in\mathscr{L}$, 于是$A-B\in S$. 这说明$S$是一个$\lambda$类, 再考虑到$S\supset\mathscr{P}$, 而$\mathscr{P}$是一个$\pi$系, 那么根据@ref(mt-thm-monotone-class-pi-lambda), $S\supset\sigma(\mathscr{P})$, 于是任取$A\in\sigma(P)$, 都有$I_A\in\mathscr{L}$. 再考虑到一切$(X,\sigma(P))$上的非负可测函数都可以用$(X,\sigma(P))$上的单调非减的非负简单函数序列逼近, 因此一切$(X,\sigma(P))$上的非负可测函数均属于$\mathscr{L}$.
 > [!thm] {#mt-thm-countable-interval-union}
 > 任意无穷个非退化的区间的并必然可以写成至多可列个区间的并.
 
