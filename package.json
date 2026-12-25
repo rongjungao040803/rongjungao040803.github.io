@@ -22,7 +22,10 @@
     "generate-font-metrics": "npx tsx ./quartz/plugins/builtins/generate-font-metrics.ts",
     "prebuild": "npm run install-plugins",
     "changeset": "changeset",
-    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
+    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
+    "math:prepare": "node scripts/math-crossref.mjs",
+    "math:build": "npm run math:prepare && npx quartz build -d .math-build",
+    "math:serve": "npm run math:prepare && npx quartz build -d .math-build --serve"
   },
   "engines": {
     "npm": ">=10.9.2",
