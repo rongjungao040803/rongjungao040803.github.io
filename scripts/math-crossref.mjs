@@ -161,8 +161,8 @@ for (const file of await walk(SOURCE)) {
     const label = `${TYPES[type]} ${number}`;
 
     const title = name.trim()
-      ? `${label}（${name.trim()}）`
-      : label;
+  ? `${label} (${name.trim()})`
+  : label;
 
     registry.set(id, {
       id,
