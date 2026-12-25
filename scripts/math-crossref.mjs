@@ -29,11 +29,6 @@ const GROUPS = {
   counterexample: "counterexample",
 };
 
-const SUBJECTS = {
-  "measure-theory": "Measure Theory",
-  "probability": "Probability",
-};
-
 const registry = new Map();
 const documents = new Map();
 
@@ -218,8 +213,7 @@ for (const [file, document] of documents) {
         const sameSubject =
           target.subject === document.info.subject;
 
-        const subjectName =
-          SUBJECTS[target.subject] || target.subject;
+        const subjectName = target.subject;
 
         const label = sameSubject
           ? target.label
