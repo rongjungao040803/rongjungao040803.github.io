@@ -13,10 +13,10 @@ export async function glob(
 ): Promise<FilePath[]> {
   const fps = (
     await globby(pattern, {
-      cwd,
-      ignore: ignorePatterns,
-      gitignore: true,
-    })
+  cwd,
+  ignore: ignorePatterns,
+  gitignore: path.basename(path.resolve(cwd)) !== ".math-build",
+})
   ).map(toPosixPath)
   // globby reads folders concurrently, so the order changed from one build to the next: pages,
   // and everything that keeps their order (backlinks, a base view with a limit and no sort,
