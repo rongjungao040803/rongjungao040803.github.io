@@ -63,8 +63,8 @@ function getInfo(file) {
 
   const subject = path.posix.dirname(relative);
   const match = path.basename(file).match(
-    /^chapter-(\d+)\.md$/i
-  );
+  /^chapter[-\s]+(\d+)\.md$/i
+);
 
   return {
     subject,
