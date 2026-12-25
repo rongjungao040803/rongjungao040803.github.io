@@ -367,6 +367,12 @@ article .callout-content {
   display: block !important;
 }
 
+article .math-anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: 2rem;
+}
+
 // 6. Responsive layout
 @media (min-width: 801px) {
   .page[data-frame="default"] > #quartz-body {
