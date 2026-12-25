@@ -321,12 +321,34 @@ main.center article .callout {
 }
 
 article .callout-title,
-article .callout-title-inner {
+article .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
   font-family: var(--academic-serif);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   font-variant-numeric: lining-nums;
   line-height: 1.5;
+}
+
+article .callout-title-inner {
+  font: inherit;
+}
+
+article .callout-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+article .callout-icon svg {
+  width: 1em;
+  height: 1em;
+  display: block;
 }
 
 article .katex:not(.katex-display .katex) {
