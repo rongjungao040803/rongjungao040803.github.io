@@ -47,7 +47,7 @@
 我们把集合系$\mathscr{E}$生成的环/单调系/$\lambda$系/$\sigma$域/$\sigma$环分别记作$r(\mathscr{E})$, $m(\mathscr{E})$, $l(\mathscr{E})$, $\sigma(\mathscr{E})$和$\mathscr{S}(\mathscr{E})$.
 
 > [!def] {#mt-def-borel-sigma-algebra}
-> 设拓扑空间$S$和对应的拓扑$\tau$, 我们定义其Borel集合系为$\mathscr{B}=\sigma(\tau)$, $\mathscr{B}$中的集合被称为$S$上的Borel集, $(S,\mathscr{B})$被称为拓扑可测空间. 更特别地, 如果$\tau$是$\mathbb{R}$上的标准拓扑, 那么我们定义$\mathbb{R}$上的Borel集为$\mathscr{B}_{\mathbb{R}}=\sigma(\tau)$. 这里有一个目前我无法证明但是正确的结论: $\mathscr{B}_\mathbb{R}$和$\mathbb{R}$等势.
+> 设拓扑空间$S$和对应的拓扑$\tau$, 我们定义其Borel集合系为$\mathscr{B}=\sigma(\tau)$, $\mathscr{B}$中的集合被称为$S$上的Borel集, $(S,\mathscr{B})$被称为拓扑可测空间. 更特别地, 如果$\tau$是$\mathbb{R}$上的标准拓扑, 那么我们定义$\mathbb{R}$上的Borel集为$\mathscr{B}_{\mathbb{R}}=\sigma(\tau)$. 根据@ref(mt-thm-countably-generated-cardinality)可知, $\mathscr{B}_\mathbb{R}$和$\mathbb{R}$等势.
 
 > [!thm] {#mt-thm-generated-system-existence}
 > 对于$X$上的集合系$\mathscr{E}$生成的环/单调系/$\lambda$系/$\sigma$域都存在.
