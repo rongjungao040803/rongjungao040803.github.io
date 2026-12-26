@@ -146,12 +146,7 @@ $3\implies 2$和$1\implies 3$显然, 结合@ref(mt-thm-extended-real-borel-gener
 > [!thm] {#mt-thm-preimage-sigma-algebra}
 > 设可测空间$(X,\mathscr{F})$和$(Y,\mathscr{G})$, $f:X\to Y$是一个映射, 那么$f^{-1}(\mathscr{G})$必然是$\sigma$域.
 
-证明:
-1. 任取$A,B\in f^{-1}(\mathscr{G})$, 存在$M,N\in\mathscr{G}$, 使得$A=f^{-1}(M)$, $B=f^{-1}(N)$. 于是$A\cap B=f^{-1}(M)\cap f^{-1}(N)=f^{-1}(M\cap N)$. 考虑到$M\cap N\in\mathscr{G}$, 于是$f^{-1}(M\cap N)\in f^{-1}(\mathscr{G})$.
-2. 根据$Y\in\mathscr{G}$, 那么$X=f^{-1}(Y)\in f^{-1}(\mathscr{G})$.
-3. 任取$A\in f^{-1}(\mathscr{G})$, 那么存在$M\in\mathscr{G}$, 使得$A=f^{-1}(M)$. 根据$X-A=f^{-1}(Y)-f^{-1}(M)=f^{-1}(Y-M)$, 并且$Y-M\in\mathscr{G}$, 可知$f^{-1}(Y-M)\in f^{-1}(\mathscr{G})$. 也就是$X-A\in f^{-1}(\mathscr{G})$.
-4. 任取$A_1,A_2\cdots\in f^{-1}(\mathscr{G})$, 那么存在$M_1,M_2,\cdots\in\mathscr{G}$, 使得$A_1=f^{-1}(M_1)$, $A_2=f^{-1}(M_2)$, $\cdots$. 于是$\displaystyle\bigcup_{n=1}^\infty A_n=\bigcup_{n=1}^\infty f^{-1}(M_n)=f^{-1}\left(\bigcup_{n=1}^\infty M_n\right)\in f^{-1}(\mathscr{G})$.
-根据以上四点, 可知$f^{-1}(\mathscr{G})$必然是$\sigma$域.
+证明: @ref(mt-thm-preimage-generation)的推论.
 
 > [!thm] {#mt-thm-adjoin-set-to-sigma-algebra}
 > 设空间$X$, 以及上面的某个$\sigma$域$\mathscr{F}$. 现在有某个$A\subset X$, $A\notin\mathscr{F}$, 那么$$\sigma(\{A\}\cup\mathscr{F})=\{(B\cap A)\cup(C-A)|B,C\in\mathscr{F}\}.$$
