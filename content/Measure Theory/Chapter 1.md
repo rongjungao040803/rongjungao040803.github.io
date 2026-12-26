@@ -168,9 +168,8 @@ $3\implies 2$和$1\implies 3$显然, 结合@ref(mt-thm-extended-real-borel-gener
 > [!thm] {#mt-thm-nonnegative-simple-approximation}
 > 对任何非负可测函数$f$, 存在非负的简单函数列$\{f_n\}_{n=1}^\infty$使得$f_n$单调递增地点点收敛于$f$, 并且对于所有$f(x)=0$的点$x$, 所有$f_n(x)$都取值为$0$. 进一步, 如果$f$有界, 那么存在非负的简单函数列$\{f_n\}_{n=1}^\infty$使得$f_n$单调递增地一致收敛于$f$.
 
-> [!thm] {#mt-thm-simple-approximation}
+> [!cor] {#mt-thm-simple-approximation}
 > 对任何可测函数$f$, 存在简单函数列$\{f_n\}_{n=1}^\infty$使得$f_n$点点收敛于$f$. 进一步, 如果$f$有界, 那么存在简单函数列$\{f_n\}_{n=1}^\infty$使得$f_n$一致收敛于$f$.
-证明: $f=f^+-f^{-}$.
 
 > [!thm] {#mt-thm-pointwise-limit}
 > 设可测空间$(X,\mathscr{F})$. 如果存在可测函数列$\{f_n\}_{n=1}^\infty$使得$f_n$点点收敛于$f$, 那么$f$可测.
