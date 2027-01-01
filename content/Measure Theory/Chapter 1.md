@@ -199,7 +199,7 @@ $3\implies 2$和$1\implies 3$显然, 结合@ref(mt-thm-extended-real-borel-gener
 >
 对每个$A\in\mathscr{P}$, 均有$I_A\in\mathscr{L}$, 那么一切$(X,\sigma(P))$上的非负可测函数均属于$\mathscr{L}$.
 
-证明: 构造集合$S=\{A|A\in\sigma(P),I_A\in\mathscr{L}\}$. 那么由于$I_X=1\in\mathscr{L}$, 因此$X\in S$. 由于性质3, 因此$S$对可列并封闭. 再任取$A,B\in S$, 如果$A\supset B$, 那么$I_{A-B}=I_{A\cup B}-I_B\in\mathscr{L}$, 于是$A-B\in S$. 这说明$S$是一个$\lambda$类, 再考虑到$S\supset\mathscr{P}$, 而$\mathscr{P}$是一个$\pi$系, 那么根据@ref(mt-thm-monotone-class-pi-lambda), $S\supset\sigma(\mathscr{P})$, 于是任取$A\in\sigma(P)$, 都有$I_A\in\mathscr{L}$. 再考虑到一切$(X,\sigma(P))$上的非负可测函数都可以用$(X,\sigma(P))$上的单调非减的非负简单函数序列逼近, 因此一切$(X,\sigma(P))$上的非负可测函数均属于$\mathscr{L}$.
+证明: 构造集合$S=\{A|A\in\sigma(P),I_A\in\mathscr{L}\}$. 那么由于$I_X=1\in\mathscr{L}$, 因此$X\in S$. 再任取$A,B\in S$, 如果$A\supset B$, 那么$I_{A-B}=I_{A\cup B}-I_B\in\mathscr{L}$, 于是$A-B\in S$. 再任取$S$中任意一个非降的集合序列$\{A_n\}_{n=1}^\infty$, 结合性质3, 可知$I_{\bigcup_{n=1}^\infty A_n}\in\mathscr{L}$. 于是$\displaystyle\bigcup_{n=1}^\infty A_n\in S$. 这说明$S$是一个$\lambda$类, 再考虑到$S\supset\mathscr{P}$, 而$\mathscr{P}$是一个$\pi$系, 那么根据@ref(mt-thm-monotone-class-pi-lambda), $S\supset\sigma(\mathscr{P})$, 于是任取$A\in\sigma(P)$, 都有$I_A\in\mathscr{L}$. 再考虑到一切$(X,\sigma(P))$上的非负可测函数都可以用$(X,\sigma(P))$上的单调非减的非负简单函数序列逼近, 因此一切$(X,\sigma(P))$上的非负可测函数均属于$\mathscr{L}$.
 > [!thm] {#mt-thm-countable-interval-union}
 > 任意无穷个非退化的区间的并必然可以写成至多可列个区间的并.
 
