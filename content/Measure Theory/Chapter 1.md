@@ -222,7 +222,7 @@ $3\implies 2$和$1\implies 3$显然, 结合@ref(mt-thm-extended-real-borel-gener
 2. 易证.
 3. 易证.
 > [!counterexample] {#mt-counterexample-right-strict-maximum}
-> 设$f:\mathbb{R}\to\overline{\mathbb{R}}$是$\mathbb{R}$上的函数, 那么集合$\{x\in\mathbb{R}|\exists\epsilon>0,\forall t\in(x,x+\epsilon),f(x)>f(t)\}$不一定是一个Borel可测集. 例如, 我们考虑一个$[1,2]$中的一个Borel不可测集$A$, 然后定义$$f:\mathbb{R}\to\mathbb{R},x\mapsto\begin{cases}2-x&x\in A\\0&x\notin A\end{cases}.$$
+> 设$f:\mathbb{R}\to\overline{\mathbb{R}}$是$\mathbb{R}$上的函数, 那么集合$\{x\in\mathbb{R}|\exists\epsilon>0,\forall t\in(x,x+\epsilon),f(x)>f(t)\}$不一定是一个Borel可测集. 例如, 我们考虑一个$[1,2]$中的一个非Borel可测集$A$, 然后定义$$f:\mathbb{R}\to\mathbb{R},x\mapsto\begin{cases}2-x&x\in A\\0&x\notin A\end{cases}.$$
 
 > [!thm] {#mt-thm-differentiability-set-borel}
 > 对于任意$\mathbb{R}$上的实数值函数$f$, 其可导的点所组成的集合(这里有两种理解, 可以允许导数值为$\pm\infty$也可以不允许导数值为$\pm\infty$)必然是Borel可测集. 我们记所有可导的点组成的集合为$A$. 我们考虑函数$g:A\to\overline{\mathbb{R}},x\mapsto f'(x)$, 那么这个函数也一定是Borel可测的.
