@@ -156,7 +156,7 @@ $3\implies 2$和$1\implies 3$显然, 结合@ref(mt-thm-extended-real-borel-gener
 > 1. 对于$\forall a\in\overline{\mathbb{R}}$, $af$是可测函数
 > 2. 如果$f+g$对每个$x\in X$有意义, 那么$f+g$是可测函数
 > 3. $fg$是可测函数
-> 4. 如果对于任意$x\in X$都有$g(x)\neq0$, 那么$f/g$是可测函数
+> 4. 如果对于任意$x\in X$都有$g(x)\neq0$, 并且$f$和$g$不同时取值为$\infty$, 那么$f/g$是可测函数
 > 5. $f^+$和$f^-$也是可测函数
 
 > [!thm] {#mt-thm-measurable-limsup-liminf}
