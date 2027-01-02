@@ -84,7 +84,7 @@
 证明: 设$\mathscr{F}=\{A_n\}_{n=1}^\infty$. 我们考虑这样一个集合系$\displaystyle S=\left\{\bigcap_{n=1}^\infty B_k\bigg|B_k=A_k\text{或}B_k=X-A_k\right\}$. 那么显然$S$中的元素必然是两两不交的, 并且$S\subset\sigma(\mathscr{F})$. 并且$S$还满足, 对于任意一个$A_n$, 必然可以写成$S$中多个不同元素的并集. 假设说$S$中只有有限个元素. 那么任意一个$A_n$, 也必然可以写成$S$中有限个元素的并集, 于是$\sigma(S)=\sigma(\mathscr{F})$. 然而, 由于$S$中只有有限个元素, 那么$\sigma(S)$必然只有有限个元素, 进而$\sigma(\mathscr{F})$只有有限个元素, 这直接和$\mathscr{F}$有有限个元素矛盾了. 于是假设不成立, 这说明$S$中必然至少有可列个元素. 但又由于$S$中元素不相交, 因此$\sigma(S)$至少和$\mathbb{R}$是等势的(这是因为可列个元素的幂集和$\mathbb{R}$等势). 由于$S\subset\sigma(\mathscr{F})$, 那么$\sigma(S)\subset\sigma(\mathscr{F})$. 这说明$\sigma(\mathscr{F})$至少和$\mathbb{R}$是等势的.
 ### 4. 可测映射和可测函数
 > [!def] {#mt-def-preimage-system}
-> 设定义在空间$X$上的集合系$\mathscr{E}$, $f:X\to Y$是一个映射, 我们定义$f^{-1}(\mathscr{E})=\{f^{-1}(B)|B\in\mathscr{E}\}$为集合系在映射$f$下的原像.
+> 设定义在空间$X$上的集合系$\mathscr{E}$, $Y$上的集合系$\mathscr{E}'$, $f:X\to Y$是一个映射, 我们定义$f^{-1}(\mathscr{E}')=\{f^{-1}(B)|B\in\mathscr{E}\}$为集合系$\mathscr{E}'$在映射$f$下的原像.
 
 > [!def] {#mt-def-measurable-map}
 > 给定可测空间$(X,\mathscr{F})$和$(Y,\mathscr{G})$, $f:X\to Y$是一个映射, 如果$f^{-1}(\mathscr{G})\subset\mathscr{F}$, 那么就把$f$叫做$(X,\mathscr{F})$到$(Y,\mathscr{G})$的可测映射或者随机元. 显然当$\mathscr{F}=2^X$, $f$必然是可测映射. 我们定义$\sigma(f)=f^{-1}(\mathscr{G})$为使映射$f$可测的最小$\sigma$域.
